@@ -1,0 +1,450 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ashish Lakhera | IT Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #101010;
+    color: #fff;
+    font-family: 'Poppins', sans-serif;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 7%;
+    background: #101010;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.logo span, .red {
+    color: #ed101c;
+}
+
+nav {
+    display: flex;
+    gap: 30px;
+}
+
+nav a {
+    text-decoration: none;
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: #ed101c;
+}
+
+.hero {
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 65px 7%;
+    gap: 40px;
+    overflow: hidden;
+}
+
+.hero-content {
+    max-width: 600px;
+}
+
+.hero h1 {
+    font-size: clamp(45px, 6vw, 70px);
+    line-height: 1.3;
+    font-weight: 800;
+    margin-bottom: 25px;
+}
+
+.hero h2 {
+    font-size: 21px;
+    color: #999;
+    font-weight: 400;
+    margin-bottom: 25px;
+}
+
+.hero p {
+    color: #aaa;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.btn {
+    display: inline-block;
+    text-decoration: none;
+    color: white;
+    padding: 13px 24px;
+    border: 2px solid #ed101c;
+    border-radius: 40px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: .3s;
+}
+
+.btn.primary {
+    background: #ed101c;
+}
+
+.btn:hover {
+    background: #ed101c;
+    box-shadow: 0 0 20px #ed101c66;
+    transform: translateY(-4px);
+}
+
+.visual {
+    width: 420px;
+    height: 420px;
+    flex-shrink: 0;
+    background: #1b1b1b;
+    clip-path: polygon(40% 0,100% 0,100% 100%,0 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.tech-box {
+    width: 230px;
+    height: 230px;
+    border: 2px solid #ed101c;
+    background: linear-gradient(135deg,#3a0808,#151515);
+    transform: rotate(-35deg);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 0 40px #ed101c44;
+    animation: float 4s ease-in-out infinite;
+}
+
+.tech-box span {
+    font-size: 75px;
+    font-weight: 800;
+    color: #ed101c;
+    text-shadow: 0 0 25px #ed101c;
+}
+
+@keyframes float {
+    0%,100% { transform: translateY(0) rotate(-35deg); }
+    50% { transform: translateY(-18px) rotate(-35deg); }
+}
+
+section {
+    padding: 85px 7%;
+}
+
+.section-title {
+    font-size: 36px;
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-title span {
+    color: #ed101c;
+}
+
+.about-box {
+    max-width: 900px;
+    margin: auto;
+    padding: 35px;
+    background: #191919;
+    border-left: 4px solid #ed101c;
+    border-radius: 10px;
+    color: #aaa;
+    line-height: 2;
+}
+
+.skills {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    max-width: 950px;
+    margin: auto;
+}
+
+.skill {
+    padding: 15px 25px;
+    border: 1px solid #ed101c;
+    border-radius: 8px;
+    background: #191919;
+    transition: .3s;
+}
+
+.skill:hover {
+    background: #ed101c;
+    transform: translateY(-5px);
+}
+
+.projects {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 25px;
+}
+
+.project-card {
+    background: #191919;
+    padding: 28px;
+    border-radius: 12px;
+    border: 1px solid #333;
+    transition: .3s;
+}
+
+.project-card:hover {
+    transform: translateY(-8px);
+    border-color: #ed101c;
+}
+
+.project-card h3 {
+    color: #ed101c;
+    margin-bottom: 15px;
+}
+
+.project-card p {
+    color: #aaa;
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+.contact {
+    text-align: center;
+    background: #191919;
+}
+
+.contact p {
+    color: #aaa;
+    margin-bottom: 25px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #888;
+    background: #080808;
+}
+
+footer span {
+    color: #ed101c;
+}
+
+@media(max-width: 900px) {
+    header {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 16px;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .buttons {
+        justify-content: center;
+    }
+
+    .visual {
+        width: 100%;
+        max-width: 420px;
+    }
+
+    .projects {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 500px) {
+    .hero h1 {
+        font-size: 43px;
+    }
+
+    nav a {
+        font-size: 12px;
+    }
+
+    .visual {
+        height: 320px;
+    }
+
+    .tech-box {
+        width: 170px;
+        height: 170px;
+    }
+
+    .section-title {
+        font-size: 28px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo"><span>Ashish</span>Lakhera</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<div class="hero" id="home">
+
+    <div class="hero-content">
+
+        <h1>Hi, I'm <span class="red">Ashish</span><br>Lakhera</h1>
+
+        <h2>IT Enthusiast | Web Developer</h2>
+
+        <p>
+            I am passionate about technology, web development,
+            networking and system administration. I enjoy
+            learning new technologies and building practical
+            solutions.
+        </p>
+
+        <div class="buttons">
+            <a href="#contact" class="btn primary">✈ Get In Touch</a>
+            <a href="#about" class="btn">◉ About Me</a>
+            <a href="resume.pdf" download class="btn">↓ Download Resume</a>
+        </div>
+
+    </div>
+
+    <div class="visual">
+        <div class="tech-box">
+            <span>&lt;/&gt;</span>
+        </div>
+    </div>
+
+</div>
+
+<section id="about">
+
+    <h2 class="section-title">About <span>Me</span></h2>
+
+    <div class="about-box">
+        Hello! I am Ashish Lakhera, an IT student and technology
+        enthusiast. I am interested in Web Development,
+        Networking, System Administration and Cybersecurity.
+
+        I believe in continuous learning and improving my
+        technical skills through practical projects.
+    </div>
+
+</section>
+
+<section id="skills">
+
+    <h2 class="section-title">My <span>Skills</span></h2>
+
+    <div class="skills">
+        <div class="skill">HTML</div>
+        <div class="skill">CSS</div>
+        <div class="skill">JavaScript</div>
+        <div class="skill">Python</div>
+        <div class="skill">PHP</div>
+        <div class="skill">MySQL</div>
+        <div class="skill">Networking</div>
+        <div class="skill">Linux</div>
+        <div class="skill">Windows Server</div>
+        <div class="skill">Git & GitHub</div>
+    </div>
+
+</section>
+
+<section id="projects">
+
+    <h2 class="section-title">My <span>Projects</span></h2>
+
+    <div class="projects">
+
+        <div class="project-card">
+            <h3>Student Registration System</h3>
+            <p>
+                A student registration and management system
+                developed using PHP and MySQL.
+            </p>
+        </div>
+
+        <div class="project-card">
+            <h3>Web Development</h3>
+            <p>
+                Responsive web pages using HTML, CSS
+                and JavaScript.
+            </p>
+        </div>
+
+        <div class="project-card">
+            <h3>Networking Labs</h3>
+            <p>
+                Practical networking and system administration
+                learning projects.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="contact" id="contact">
+
+    <h2 class="section-title">Get In <span>Touch</span></h2>
+
+    <p>Let's connect and explore technology together.</p>
+
+    <div class="buttons" style="justify-content:center;">
+        <a href="mailto:your-email@example.com" class="btn primary">
+            Contact Me
+        </a>
+
+        <a href="https://github.com/ashishlakhera07" target="_blank" class="btn">
+            GitHub Profile
+        </a>
+    </div>
+
+</section>
+
+<footer>
+    Designed & Built by <span>Ashish Lakhera</span> | © 2026
+</footer>
+
+</body>
+</html>
