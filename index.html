@@ -10,7 +10,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-
 * {
     margin: 0;
     padding: 0;
@@ -25,7 +24,6 @@ body {
 }
 
 /* NAVBAR */
-
 header {
     display: flex;
     justify-content: space-between;
@@ -64,7 +62,6 @@ nav a:hover {
 }
 
 /* HOME SECTION */
-
 .hero {
     min-height: 85vh;
     display: flex;
@@ -99,7 +96,6 @@ nav a:hover {
 }
 
 /* BUTTONS */
-
 .buttons {
     display: flex;
     flex-wrap: wrap;
@@ -129,7 +125,6 @@ nav a:hover {
 }
 
 /* PROFILE PHOTO */
-
 .visual {
     width: 380px;
     height: 380px;
@@ -138,19 +133,13 @@ nav a:hover {
     overflow: hidden;
     border: 4px solid #ed101c;
     box-shadow: 0 0 35px #ed101c66;
-}
-
-.profile-photo {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
-    border-radius: 50%;
+    animation: float 4s ease-in-out infinite;
 }
 
 .visual img {
     width: 100%;
     height: 100%;
+    display: block;
     object-fit: cover;
     object-position: center;
 }
@@ -165,7 +154,6 @@ nav a:hover {
 }
 
 /* COMMON SECTIONS */
-
 section {
     padding: 85px 7%;
 }
@@ -181,7 +169,6 @@ section {
 }
 
 /* ABOUT */
-
 .about-box {
     max-width: 900px;
     margin: auto;
@@ -194,7 +181,6 @@ section {
 }
 
 /* SKILLS */
-
 .skills {
     display: flex;
     justify-content: center;
@@ -218,39 +204,43 @@ section {
 }
 
 /* PROJECTS */
-
 .projects {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 25px;
+    display: flex;
+    justify-content: center;
+    max-width: 700px;
+    margin: auto;
 }
 
 .project-card {
+    width: 100%;
     background: #191919;
-    padding: 28px;
+    padding: 35px;
     border-radius: 12px;
     border: 1px solid #333;
     transition: .3s;
+    text-align: center;
 }
 
 .project-card:hover {
     transform: translateY(-8px);
     border-color: #ed101c;
+    box-shadow: 0 0 20px #ed101c33;
 }
 
 .project-card h3 {
     color: #ed101c;
     margin-bottom: 15px;
+    font-size: 23px;
 }
 
 .project-card p {
     color: #aaa;
     line-height: 1.8;
     font-size: 14px;
+    margin-bottom: 20px;
 }
 
 /* CONTACT */
-
 .contact {
     text-align: center;
     background: #191919;
@@ -262,7 +252,6 @@ section {
 }
 
 /* FOOTER */
-
 footer {
     text-align: center;
     padding: 25px;
@@ -275,9 +264,7 @@ footer span {
 }
 
 /* RESPONSIVE DESIGN */
-
 @media(max-width: 900px) {
-
     header {
         flex-direction: column;
         gap: 20px;
@@ -299,18 +286,16 @@ footer span {
     }
 
     .visual {
-        width: 100%;
-        max-width: 400px;
-        height: 420px;
+        width: 300px;
+        height: 300px;
     }
 
     .projects {
-        grid-template-columns: 1fr;
+        max-width: 100%;
     }
 }
 
 @media(max-width: 500px) {
-
     .hero h1 {
         font-size: 43px;
     }
@@ -320,7 +305,8 @@ footer span {
     }
 
     .visual {
-        height: 350px;
+        width: 250px;
+        height: 250px;
     }
 
     .section-title {
@@ -330,16 +316,10 @@ footer span {
     .about-box {
         padding: 22px;
     }
-}
 
-.profile-photo {
-    width: 380px;
-    height: 380px;
-    border-radius: 50%;
-    object-fit: cover;
-    object-position: center;
-    border: 4px solid #ed101c;
-    box-shadow: 0 0 30px #ed101c66;
+    .project-card {
+        padding: 25px 18px;
+    }
 }
 </style>
 </head>
@@ -347,9 +327,7 @@ footer span {
 <body>
 
 <!-- NAVBAR -->
-
 <header>
-
     <div class="logo">
         <span>Ashish</span>Lakhera
     </div>
@@ -361,11 +339,9 @@ footer span {
         <a href="#projects">Projects</a>
         <a href="#contact">Contact</a>
     </nav>
-
 </header>
 
 <!-- HOME SECTION -->
-
 <div class="hero" id="home">
 
     <div class="hero-content">
@@ -374,9 +350,6 @@ footer span {
             Hi, I'm <span class="red">Ashish</span><br>
             Lakhera
         </h1>
-        <img src="profile.jpg"
-     alt="Ashish Lakhera"
-     class="profile-photo">
 
         <h2>
             IT Enthusiast | Web Developer | System Administrator
@@ -390,7 +363,6 @@ footer span {
         </p>
 
         <div class="buttons">
-
             <a href="#contact" class="btn primary">
                 ✈ Get In Touch
             </a>
@@ -402,13 +374,11 @@ footer span {
             <a href="resume.pdf" download class="btn">
                 ↓ Download Resume
             </a>
-
         </div>
 
     </div>
 
-    <!-- PROFILE PHOTO -->
-
+    <!-- ONLY ONE PROFILE PHOTO -->
     <div class="visual">
         <img src="profile.jpg" alt="Ashish Lakhera">
     </div>
@@ -416,7 +386,6 @@ footer span {
 </div>
 
 <!-- ABOUT SECTION -->
-
 <section id="about">
 
     <h2 class="section-title">
@@ -424,7 +393,6 @@ footer span {
     </h2>
 
     <div class="about-box">
-
         Hello! I am Ashish Lakhera, an IT student
         and technology enthusiast.
 
@@ -433,13 +401,11 @@ footer span {
 
         I believe in continuous learning and improving
         my technical skills through practical projects.
-
     </div>
 
 </section>
 
 <!-- SKILLS SECTION -->
-
 <section id="skills">
 
     <h2 class="section-title">
@@ -447,7 +413,6 @@ footer span {
     </h2>
 
     <div class="skills">
-
         <div class="skill">HTML</div>
         <div class="skill">CSS</div>
         <div class="skill">JavaScript</div>
@@ -458,50 +423,33 @@ footer span {
         <div class="skill">Linux</div>
         <div class="skill">Windows Server</div>
         <div class="skill">Git & GitHub</div>
-
     </div>
 
 </section>
 
 <!-- PROJECTS SECTION -->
-
 <section id="projects">
 
     <h2 class="section-title">
-        My <span>Projects</span>
+        My <span>Project</span>
     </h2>
 
     <div class="projects">
 
         <div class="project-card">
 
-            <h3>Student Registration System</h3>
+            <h3>Student Registration Form</h3>
 
             <p>
-                A student registration and management
-                system developed using PHP and MySQL.
+                A Student Registration System developed using
+                HTML, CSS, PHP and MySQL. It allows users to
+                register student details and manage student
+                records through database operations.
             </p>
 
-        </div>
-
-        <div class="project-card">
-
-            <h3>Web Development</h3>
-
             <p>
-                Responsive web pages using HTML,
-                CSS and JavaScript.
-            </p>
-
-        </div>
-
-        <div class="project-card">
-
-            <h3>Networking Labs</h3>
-
-            <p>
-                Practical networking and system
-                administration learning projects.
+                <strong>Technologies:</strong>
+                HTML | CSS | PHP | MySQL
             </p>
 
         </div>
@@ -511,7 +459,6 @@ footer span {
 </section>
 
 <!-- CONTACT SECTION -->
-
 <section class="contact" id="contact">
 
     <h2 class="section-title">
@@ -531,6 +478,7 @@ footer span {
 
         <a href="https://github.com/ashishlakhera07"
            target="_blank"
+           rel="noopener noreferrer"
            class="btn">
             GitHub Profile
         </a>
@@ -540,12 +488,9 @@ footer span {
 </section>
 
 <!-- FOOTER -->
-
 <footer>
-
     Designed & Built by
     <span>Ashish Lakhera</span> | © 2026
-
 </footer>
 
 </body>
