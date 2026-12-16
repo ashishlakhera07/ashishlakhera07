@@ -131,14 +131,21 @@ nav a:hover {
 /* PROFILE PHOTO */
 
 .visual {
-    width: 400px;
-    height: 450px;
+    width: 380px;
+    height: 380px;
     flex-shrink: 0;
-    border: 3px solid #ed101c;
-    border-radius: 20px;
+    border-radius: 50%;
     overflow: hidden;
-    box-shadow: 0 0 35px #ed101c55;
-    animation: float 4s ease-in-out infinite;
+    border: 4px solid #ed101c;
+    box-shadow: 0 0 35px #ed101c66;
+}
+
+.profile-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 50%;
 }
 
 .visual img {
