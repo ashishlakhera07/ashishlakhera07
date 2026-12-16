@@ -4,7 +4,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ashish Lakhera | IT Portfolio</title>
+
+<title>Ashish Lakhera | IT Specialist Portfolio</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
@@ -22,6 +23,15 @@ body {
     font-family: 'Poppins', sans-serif;
 }
 
+:root {
+    --red: #ed101c;
+    --dark: #101010;
+    --card: #191919;
+    --grey: #aaa;
+}
+
+/* NAVBAR */
+
 header {
     display: flex;
     justify-content: space-between;
@@ -30,7 +40,8 @@ header {
     background: #101010;
     position: sticky;
     top: 0;
-    z-index: 10;
+    z-index: 100;
+    border-bottom: 1px solid #252525;
 }
 
 .logo {
@@ -38,8 +49,8 @@ header {
     font-weight: 800;
 }
 
-.logo span, .red {
-    color: #ed101c;
+.logo span {
+    color: var(--red);
 }
 
 nav {
@@ -48,16 +59,18 @@ nav {
 }
 
 nav a {
-    text-decoration: none;
     color: white;
+    text-decoration: none;
     font-size: 14px;
     font-weight: 600;
     transition: .3s;
 }
 
 nav a:hover {
-    color: #ed101c;
+    color: var(--red);
 }
+
+/* HOME SECTION */
 
 .hero {
     min-height: 85vh;
@@ -65,32 +78,45 @@ nav a:hover {
     align-items: center;
     justify-content: space-between;
     padding: 65px 7%;
-    gap: 40px;
+    gap: 50px;
     overflow: hidden;
 }
 
 .hero-content {
-    max-width: 600px;
+    max-width: 620px;
+}
+
+.tagline {
+    color: var(--red);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    margin-bottom: 18px;
 }
 
 .hero h1 {
-    font-size: clamp(45px, 6vw, 70px);
-    line-height: 1.3;
+    font-size: clamp(42px, 6vw, 70px);
+    line-height: 1.2;
     font-weight: 800;
-    margin-bottom: 25px;
+    margin-bottom: 20px;
+}
+
+.red {
+    color: var(--red);
 }
 
 .hero h2 {
-    font-size: 21px;
-    color: #999;
-    font-weight: 400;
-    margin-bottom: 25px;
+    font-size: 20px;
+    color: #aaa;
+    font-weight: 500;
+    margin-bottom: 22px;
 }
 
 .hero p {
     color: #aaa;
-    line-height: 1.8;
+    line-height: 1.9;
     margin-bottom: 30px;
+    font-size: 15px;
 }
 
 .buttons {
@@ -104,7 +130,7 @@ nav a:hover {
     text-decoration: none;
     color: white;
     padding: 13px 24px;
-    border: 2px solid #ed101c;
+    border: 2px solid var(--red);
     border-radius: 40px;
     font-size: 14px;
     font-weight: 600;
@@ -112,50 +138,66 @@ nav a:hover {
 }
 
 .btn.primary {
-    background: #ed101c;
+    background: var(--red);
 }
 
 .btn:hover {
-    background: #ed101c;
+    background: var(--red);
     box-shadow: 0 0 20px #ed101c66;
     transform: translateY(-4px);
 }
 
-.visual {
-    width: 420px;
-    height: 420px;
+/* PROFILE PHOTO */
+
+.profile-container {
+    width: 390px;
+    height: 440px;
     flex-shrink: 0;
-    background: #1b1b1b;
-    clip-path: polygon(40% 0,100% 0,100% 100%,0 100%);
+    position: relative;
     display: flex;
     justify-content: center;
     align-items: center;
 }
 
-.tech-box {
-    width: 230px;
-    height: 230px;
-    border: 2px solid #ed101c;
-    background: linear-gradient(135deg,#3a0808,#151515);
-    transform: rotate(-35deg);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    box-shadow: 0 0 40px #ed101c44;
-    animation: float 4s ease-in-out infinite;
+.profile-container::before {
+    content: "";
+    position: absolute;
+    width: 330px;
+    height: 390px;
+    border: 3px solid var(--red);
+    border-radius: 25px;
+    transform: rotate(7deg);
+    box-shadow: 0 0 35px #ed101c33;
 }
 
-.tech-box span {
-    font-size: 75px;
-    font-weight: 800;
-    color: #ed101c;
-    text-shadow: 0 0 25px #ed101c;
+.profile-container::after {
+    content: "";
+    position: absolute;
+    width: 330px;
+    height: 390px;
+    background: linear-gradient(145deg, #370707, #191919);
+    border-radius: 25px;
+    z-index: 0;
 }
 
-@keyframes float {
-    0%,100% { transform: translateY(0) rotate(-35deg); }
-    50% { transform: translateY(-18px) rotate(-35deg); }
+.profile-photo {
+    width: 315px;
+    height: 375px;
+    object-fit: cover;
+    object-position: center top;
+    border-radius: 18px;
+    position: relative;
+    z-index: 1;
+    border: 3px solid #ed101c;
+    box-shadow: 0 0 30px #ed101c44;
+    transition: .4s;
 }
+
+.profile-photo:hover {
+    transform: scale(1.03);
+}
+
+/* SECTIONS */
 
 section {
     padding: 85px 7%;
@@ -168,19 +210,23 @@ section {
 }
 
 .section-title span {
-    color: #ed101c;
+    color: var(--red);
 }
 
+/* ABOUT */
+
 .about-box {
-    max-width: 900px;
+    max-width: 950px;
     margin: auto;
     padding: 35px;
-    background: #191919;
-    border-left: 4px solid #ed101c;
+    background: var(--card);
+    border-left: 4px solid var(--red);
     border-radius: 10px;
-    color: #aaa;
+    color: var(--grey);
     line-height: 2;
 }
+
+/* SKILLS */
 
 .skills {
     display: flex;
@@ -193,25 +239,54 @@ section {
 
 .skill {
     padding: 15px 25px;
-    border: 1px solid #ed101c;
+    border: 1px solid var(--red);
     border-radius: 8px;
-    background: #191919;
+    background: var(--card);
     transition: .3s;
 }
 
 .skill:hover {
-    background: #ed101c;
+    background: var(--red);
     transform: translateY(-5px);
 }
 
+/* EXPERIENCE */
+
+.experience-box {
+    max-width: 950px;
+    margin: auto;
+    background: var(--card);
+    padding: 30px;
+    border-radius: 12px;
+    border-left: 4px solid var(--red);
+}
+
+.experience-box h3 {
+    color: var(--red);
+    margin-bottom: 10px;
+}
+
+.experience-box p,
+.experience-box li {
+    color: var(--grey);
+    line-height: 1.9;
+}
+
+.experience-box ul {
+    padding-left: 20px;
+    margin-top: 15px;
+}
+
+/* PROJECTS */
+
 .projects {
     display: grid;
-    grid-template-columns: repeat(3,1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 25px;
 }
 
 .project-card {
-    background: #191919;
+    background: var(--card);
     padding: 28px;
     border-radius: 12px;
     border: 1px solid #333;
@@ -220,29 +295,50 @@ section {
 
 .project-card:hover {
     transform: translateY(-8px);
-    border-color: #ed101c;
+    border-color: var(--red);
 }
 
 .project-card h3 {
-    color: #ed101c;
+    color: var(--red);
     margin-bottom: 15px;
 }
 
 .project-card p {
-    color: #aaa;
+    color: var(--grey);
     line-height: 1.8;
     font-size: 14px;
 }
 
+/* CERTIFICATION */
+
+.certificate {
+    max-width: 700px;
+    margin: auto;
+    padding: 25px;
+    background: var(--card);
+    border: 1px solid #333;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.certificate h3 {
+    color: var(--red);
+    margin-bottom: 10px;
+}
+
+/* CONTACT */
+
 .contact {
     text-align: center;
-    background: #191919;
+    background: var(--card);
 }
 
 .contact p {
-    color: #aaa;
+    color: var(--grey);
     margin-bottom: 25px;
 }
+
+/* FOOTER */
 
 footer {
     text-align: center;
@@ -252,10 +348,13 @@ footer {
 }
 
 footer span {
-    color: #ed101c;
+    color: var(--red);
 }
 
+/* RESPONSIVE */
+
 @media(max-width: 900px) {
+
     header {
         flex-direction: column;
         gap: 20px;
@@ -268,7 +367,7 @@ footer span {
     }
 
     .hero {
-        flex-direction: column;
+        flex-direction: column-reverse;
         text-align: center;
     }
 
@@ -276,9 +375,9 @@ footer span {
         justify-content: center;
     }
 
-    .visual {
+    .profile-container {
         width: 100%;
-        max-width: 420px;
+        max-width: 390px;
     }
 
     .projects {
@@ -287,25 +386,52 @@ footer span {
 }
 
 @media(max-width: 500px) {
-    .hero h1 {
-        font-size: 43px;
+
+    header {
+        padding: 18px 4%;
+    }
+
+    nav {
+        gap: 12px;
     }
 
     nav a {
         font-size: 12px;
     }
 
-    .visual {
+    .hero {
+        padding: 45px 5%;
+    }
+
+    .hero h1 {
+        font-size: 42px;
+    }
+
+    .hero h2 {
+        font-size: 17px;
+    }
+
+    .profile-container {
+        height: 370px;
+    }
+
+    .profile-container::before,
+    .profile-container::after {
+        width: 260px;
         height: 320px;
     }
 
-    .tech-box {
-        width: 170px;
-        height: 170px;
+    .profile-photo {
+        width: 250px;
+        height: 310px;
     }
 
     .section-title {
         font-size: 28px;
+    }
+
+    section {
+        padding: 65px 5%;
     }
 }
 </style>
@@ -313,137 +439,264 @@ footer span {
 
 <body>
 
+<!-- NAVBAR -->
+
 <header>
-    <div class="logo"><span>Ashish</span>Lakhera</div>
+    <div class="logo"><span>Ashish</span> Lakhera</div>
 
     <nav>
         <a href="#home">Home</a>
         <a href="#about">About</a>
         <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
         <a href="#projects">Projects</a>
         <a href="#contact">Contact</a>
     </nav>
 </header>
 
+<!-- HOME -->
+
 <div class="hero" id="home">
 
     <div class="hero-content">
 
-        <h1>Hi, I'm <span class="red">Ashish</span><br>Lakhera</h1>
+        <div class="tagline">WELCOME TO MY PORTFOLIO</div>
 
-        <h2>IT Enthusiast | Web Developer</h2>
+        <h1>
+            Hi, I'm <span class="red">Ashish</span><br>
+            Lakhera.
+        </h1>
+
+        <h2>
+            IT Specialist | Technical Support Engineer
+        </h2>
 
         <p>
-            I am passionate about technology, web development,
-            networking and system administration. I enjoy
-            learning new technologies and building practical
-            solutions.
+            Passionate IT professional with practical experience
+            in technical support, hardware and software
+            troubleshooting, networking and system maintenance.
+            I enjoy solving technical problems and exploring
+            new technologies to build reliable digital solutions.
         </p>
 
         <div class="buttons">
-            <a href="#contact" class="btn primary">✈ Get In Touch</a>
-            <a href="#about" class="btn">◉ About Me</a>
-            <a href="resume.pdf" download class="btn">↓ Download Resume</a>
-        </div>
 
+            <a href="#contact" class="btn primary">
+                ✈ Get In Touch
+            </a>
+
+            <a href="#about" class="btn">
+                ◉ About Me
+            </a>
+
+            <a href="Ashish_Lakhera_Resume.pdf"
+               download="Ashish_Lakhera_Resume.pdf"
+               class="btn">
+                ↓ Download Resume
+            </a>
+
+        </div>
     </div>
 
-    <div class="visual">
-        <div class="tech-box">
-            <span>&lt;/&gt;</span>
-        </div>
+    <!-- YOUR PHOTO ON RIGHT SIDE -->
+
+    <div class="profile-container">
+
+        <img src="profile.webp"
+             alt="Ashish Lakhera Profile Photo"
+             class="profile-photo">
+
     </div>
 
 </div>
 
+<!-- ABOUT -->
+
 <section id="about">
 
-    <h2 class="section-title">About <span>Me</span></h2>
+    <h2 class="section-title">
+        About <span>Me</span>
+    </h2>
 
     <div class="about-box">
-        Hello! I am Ashish Lakhera, an IT student and technology
-        enthusiast. I am interested in Web Development,
-        Networking, System Administration and Cybersecurity.
 
-        I believe in continuous learning and improving my
-        technical skills through practical projects.
+        Hello! I am Ashish Lakhera, an IT Specialist student
+        pursuing B.Voc in Computing Skill at Bhartiya Skill
+        Development University, Jaipur.
+
+        I have hands-on internship experience as a Technical
+        Support Engineer. My interests include hardware and
+        software troubleshooting, networking, Linux, system
+        administration and web development.
+
+        I believe in continuous learning, practical experience
+        and improving my technical skills.
+
     </div>
 
 </section>
+
+<!-- SKILLS -->
 
 <section id="skills">
 
-    <h2 class="section-title">My <span>Skills</span></h2>
+    <h2 class="section-title">
+        My <span>Skills</span>
+    </h2>
 
     <div class="skills">
+
         <div class="skill">HTML</div>
         <div class="skill">CSS</div>
         <div class="skill">JavaScript</div>
-        <div class="skill">Python</div>
         <div class="skill">PHP</div>
         <div class="skill">MySQL</div>
-        <div class="skill">Networking</div>
         <div class="skill">Linux</div>
-        <div class="skill">Windows Server</div>
+        <div class="skill">Networking</div>
+        <div class="skill">Network Security</div>
+        <div class="skill">Hardware Troubleshooting</div>
+        <div class="skill">Software Troubleshooting</div>
+        <div class="skill">MS Office</div>
         <div class="skill">Git & GitHub</div>
+
     </div>
 
 </section>
 
+<!-- EXPERIENCE -->
+
+<section id="experience">
+
+    <h2 class="section-title">
+        My <span>Experience</span>
+    </h2>
+
+    <div class="experience-box">
+
+        <h3>Technical Support Engineer Intern</h3>
+
+        <p><strong>Rankawat I.T Sol.</strong></p>
+
+        <p>January 2026 – July 2026</p>
+
+        <ul>
+            <li>Diagnosed and resolved hardware and software issues.</li>
+            <li>Installed and configured operating systems, drivers and applications.</li>
+            <li>Troubleshot basic network and connectivity issues.</li>
+            <li>Provided end-user technical support.</li>
+            <li>Performed hardware replacement and system maintenance.</li>
+        </ul>
+
+    </div>
+
+</section>
+
+<!-- PROJECTS -->
+
 <section id="projects">
 
-    <h2 class="section-title">My <span>Projects</span></h2>
+    <h2 class="section-title">
+        My <span>Projects</span>
+    </h2>
 
     <div class="projects">
 
         <div class="project-card">
+
             <h3>Student Registration System</h3>
+
             <p>
                 A student registration and management system
-                developed using PHP and MySQL.
+                developed using PHP and MySQL with CRUD
+                functionality.
             </p>
+
         </div>
 
         <div class="project-card">
+
             <h3>Web Development</h3>
+
             <p>
                 Responsive web pages using HTML, CSS
                 and JavaScript.
             </p>
+
         </div>
 
         <div class="project-card">
+
             <h3>Networking Labs</h3>
+
             <p>
-                Practical networking and system administration
-                learning projects.
+                Practical networking, IP configuration
+                and system administration learning projects.
             </p>
+
         </div>
 
     </div>
 
 </section>
 
-<section class="contact" id="contact">
+<!-- ACHIEVEMENTS -->
 
-    <h2 class="section-title">Get In <span>Touch</span></h2>
+<section id="achievements">
 
-    <p>Let's connect and explore technology together.</p>
+    <h2 class="section-title">
+        My <span>Achievements</span>
+    </h2>
 
-    <div class="buttons" style="justify-content:center;">
-       <a href="mailto:ashishlakhera2070@gmail.com" class="btn primary">
-    Contact Me
-</a>
+    <div class="certificate">
 
-        <a href="https://github.com/ashishlakhera07" target="_blank" class="btn">
-            GitHub Profile
-        </a>
+        <h3>Linux Essentials Certification</h3>
+
+        <p>
+            Cisco Networking Academy
+        </p>
+
     </div>
 
 </section>
 
+<!-- CONTACT -->
+
+<section class="contact" id="contact">
+
+    <h2 class="section-title">
+        Get In <span>Touch</span>
+    </h2>
+
+    <p>
+        Let's connect and explore technology together.
+    </p>
+
+    <div class="buttons" style="justify-content:center;">
+
+        <a href="mailto:ashishlakhera0007@gmail.com"
+           class="btn primary">
+            Contact Me
+        </a>
+
+        <a href="https://github.com/ashishlakhera07"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="btn">
+            GitHub Profile
+        </a>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
 <footer>
-    Designed & Built by <span>Ashish Lakhera</span> | © 2026
+
+    Designed & Built by
+    <span>Ashish Lakhera</span>
+    | © 2026
+
 </footer>
 
 </body>
