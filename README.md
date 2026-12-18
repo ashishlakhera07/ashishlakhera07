@@ -75,7 +75,27 @@ Hi! I'm **Ashish Lakhera**, an IT student and technology enthusiast passionate a
 - Linux fundamentals
 - Basic Linux commands
 - Working with the Linux environment
+- <br/><br/>
+<div align="center">
 
+🐍 Master Python Programming
+
+
+<img src="https://img.shields.io/badge/UDEMY-Master%20Python%20Programming-FF0000?style=for-the-badge&logo=udemy&logoColor=white"/>
+<br/><br/>
+<a href="master-python-programming.pdf">   <img src="https://img.shields.io/badge/VIEW%20CERTIFICATE-000000?style=for-the-badge&logo=adobeacrobatreader&logoColor=red"/> </a>
+
+</div>
+
+**Skills Gained:**
+- Python Basics
+- Variables & Data Types
+- Loops & Functions
+- 
+**What I Learned:**
+- Writing Python Programs
+- Programming Logic
+- Basic Problem-Solving
 </div>
 
 ---
